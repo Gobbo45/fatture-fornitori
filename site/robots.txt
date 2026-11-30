@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://leggi-fattura.pages.dev/sitemap.xml
