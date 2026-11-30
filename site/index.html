@@ -25,6 +25,7 @@
       <span class="marchio-sigla">XML · P7M · ZIP</span>
     </a>
     <nav class="navigazione" aria-label="Sezioni della pagina">
+      <a href="#guide">Guide</a>
       <a href="#domande">Domande frequenti</a>
       <a href="#privacy">Privacy</a>
     </nav>
@@ -89,6 +90,22 @@
     </div>
   </section>
 
+  <section class="guide" id="guide" aria-labelledby="titolo-guide">
+    <div class="contenitore">
+      <h2 id="titolo-guide">Guide</h2>
+      <ul class="guide-elenco">
+        <!-- guide:inizio -->
+        <li><a class="guida-scheda" href="come-aprire-fattura-elettronica-xml"><b>Come aprire una fattura elettronica XML</b><span>Il file XML di una fattura elettronica è scritto per i programmi, non per le persone. Ecco tre modi per leggerlo come un documento normale.</span></a></li>
+        <li><a class="guida-scheda" href="come-aprire-file-p7m"><b>Come aprire un file P7M</b><span>Un file P7M è una busta firmata digitalmente. Dentro c’è il documento vero: basta aprire la busta.</span></a></li>
+        <li><a class="guida-scheda" href="fattura-elettronica-xml-in-pdf"><b>Come trasformare una fattura elettronica XML in PDF</b><span>Per stampare una fattura elettronica o mandarla a qualcuno serve un PDF leggibile. Si ottiene in tre passaggi.</span></a></li>
+        <li><a class="guida-scheda" href="fattura-elettronica-in-excel"><b>Come portare le fatture elettroniche in Excel</b><span>Con un foglio di calcolo le fatture si possono sommare, filtrare e confrontare. Ecco come passare dai file XML a Excel.</span></a></li>
+        <li><a class="guida-scheda" href="codici-fattura-elettronica"><b>Codici della fattura elettronica: TD, RF, MP e natura IVA</b><span>Nella fattura elettronica molte informazioni sono scritte in sigla. Queste tabelle riportano il significato dei codici più usati.</span></a></li>
+        <li><a class="guida-scheda" href="ricevute-sdi-consegna-scarto"><b>Ricevute del Sistema di Interscambio: consegna, scarto e mancata consegna</b><span>Dopo l’invio di una fattura il Sistema di Interscambio risponde con un file XML. Ecco come capire cosa dice.</span></a></li>
+        <!-- guide:fine -->
+      </ul>
+    </div>
+  </section>
+
   <section class="domande" id="domande" aria-labelledby="titolo-domande">
     <div class="contenitore stretto">
       <h2 id="titolo-domande">Domande frequenti</h2>
@@ -133,6 +150,7 @@
 
 <footer class="piede">
   <div class="contenitore piede-riga">
+    <p class="piede-condividi">Ti è stato utile? <button type="button" class="pulsante-mini" data-condividi>Condividi Leggi Fattura</button></p>
     <p>Leggi Fattura è uno strumento gratuito e indipendente, non collegato all'Agenzia delle Entrate né al Sistema di Interscambio.</p>
     <p>Caratteri tipografici IBM Plex, con licenza SIL Open Font License.</p>
   </div>
@@ -141,5 +159,6 @@
 <script src="assets/esempio.js"></script>
 <script src="assets/fattura.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/condividi.js"></script>
 </body>
 </html>
