@@ -1277,6 +1277,12 @@ h2 {
   margin: 0;
 }
 
+.piede-contatto {
+  padding-bottom: 8px;
+  font-size: var(--passo-0);
+  color: var(--inchiostro);
+}
+
 .piede-condividi {
   display: flex;
   flex-wrap: wrap;
