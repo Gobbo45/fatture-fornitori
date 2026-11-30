@@ -17,11 +17,15 @@ function uguali(a, b) {
 
 const data = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s : '');
 
+// Il segreto incollato a mano può avere spazi o virgolette intorno: si tolgono.
+const ripulito = (s) => String(s || '').trim().replace(/^["']+|["']+$/g, '').trim();
+
 export async function onRequestGet({ request, env }) {
-  if (!env.STAT_TOKEN || env.STAT_TOKEN.length < 20) return json({ errore: 'token non configurato' }, 503);
+  const segreto = ripulito(env.STAT_TOKEN);
+  if (segreto.length < 20) return json({ errore: 'token non configurato' }, 503);
   const auth = request.headers.get('Authorization') || '';
-  const dato = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
-  if (!uguali(dato, env.STAT_TOKEN)) return json({ errore: 'non autorizzato' }, 401);
+  const dato = auth.startsWith('Bearer ') ? ripulito(auth.slice(7)) : '';
+  if (!uguali(dato, segreto)) return json({ errore: 'non autorizzato' }, 401);
   if (!env.DB) return json({ errore: 'database non collegato' }, 503);
 
   const url = new URL(request.url);
