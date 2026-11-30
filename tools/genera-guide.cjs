@@ -359,6 +359,7 @@ ${TESTATA}
 
 ${PIEDE}
 
+<script src="assets/conta.js"></script>
 <script src="assets/condividi.js"></script>
 </body>
 </html>

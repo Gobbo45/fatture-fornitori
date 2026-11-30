@@ -26,6 +26,7 @@
   for (var i = 0; i < pulsanti.length; i++) {
     pulsanti[i].addEventListener('click', function (e) {
       var pulsante = e.currentTarget;
+      if (self.LF_CONTA) self.LF_CONTA('condividi', navigator.share ? 'sistema' : 'link');
       if (navigator.share) {
         navigator.share(DATI).catch(function (errore) {
           if (!errore || errore.name !== 'AbortError') copia(pulsante);

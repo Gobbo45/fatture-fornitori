@@ -191,6 +191,7 @@ async function prova(nome, fn) {
     assert.match(await vai(7), /Società Agricola Perché No/);
   });
 
+  // Il conteggio anonimo (assets/conta.js) parte solo sul dominio pubblicato, quindi qui non deve comparire nulla.
   await prova('nessuna richiesta di rete mentre si leggono i file', async () => {
     assert.deepEqual(richieste, []);
   });

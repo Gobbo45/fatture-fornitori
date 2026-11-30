@@ -918,8 +918,26 @@
       }
     }
     mostra();
+    contaAperture(nuovi);
     annuncia(riassunto(nuovi, nuoviIgnorati));
     if (nuovi.length) $('area').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  // Conteggio anonimo: solo il tipo di documento e da dove arriva (xml, p7m, zip), mai nomi o contenuti.
+  function contaAperture(nuovi) {
+    if (!self.LF_CONTA_APERTURE || !nuovi.length) return;
+    var c = {};
+    nuovi.forEach(function (el) {
+      var tipo = el.genere === 'fattura' || el.genere === 'notifica' || el.genere === 'documento' || el.genere === 'xml' ? el.genere : 'errore';
+      var fonte = el.archivio ? 'zip' : el.firma ? 'p7m' : 'xml';
+      var chiave = tipo === 'errore' ? 'errore' : tipo + '-' + fonte;
+      c[chiave] = (c[chiave] || 0) + 1;
+    });
+    self.LF_CONTA_APERTURE(c);
+  }
+
+  function conta(evento) {
+    if (self.LF_CONTA) self.LF_CONTA(evento, stato.esempio ? 'esempio' : 'file');
   }
 
   async function caricaEsempio() {
@@ -969,6 +987,7 @@
       nome = 'fatture-' + oggi() + '.xlsx';
     }
     scarica(M.creaXlsx(fogli), nome, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    conta('excel');
     annuncia('Scaricato ' + nome + ' con ' + quante + (quante === 1 ? ' fattura.' : ' fatture.'));
   }
 
@@ -1028,6 +1047,7 @@
       annuncia('Non ci sono righe da copiare.');
       return;
     }
+    conta('copia');
     copia(r.testo, (r.quante === 1 ? '1 riga copiata' : r.quante + ' righe copiate') + ': incollale in Excel o in Fogli Google.');
   }
 
@@ -1037,6 +1057,7 @@
     var nome = nomeSicuro(el.nome, 'fattura.xml');
     if (!/\.xml$/i.test(nome)) nome += '.xml';
     scarica(el.xml, nome, 'application/xml');
+    conta('xml');
     annuncia('Scaricato ' + nome + '.');
   }
 
@@ -1088,6 +1109,10 @@
 
     $('cmd-stampa').addEventListener('click', function () {
       window.print();
+    });
+    // conta anche la stampa fatta con Ctrl+P
+    window.addEventListener('beforeprint', function () {
+      conta('stampa');
     });
     $('cmd-excel').addEventListener('click', scaricaExcel);
     $('cmd-copia').addEventListener('click', copiaRighe);
